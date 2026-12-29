@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hissoblovchi Bot — Admin Panel</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Hissoblovchi Bot" class="logo">
+        <div>
+          <h1>Admin Panel</h1>
+          <p class="sub">Hissoblovchi Bot boshqaruvi</p>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Bo'limlar">
+        <button class="tab active" data-tab="stats" type="button">Statistika</button>
+        <button class="tab" data-tab="users" type="button">Foydalanuvchilar</button>
+        <button class="tab" data-tab="ads" type="button">Reklama</button>
+      </nav>
+    </header>
+
+    <div id="banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+    <main class="content">
+      <!-- 1. STATISTIKA -->
+      <section id="tab-stats" class="panel">
+        <div class="notice">
+          <strong>Eslatma:</strong> Real vaqtda barcha bot foydalanuvchilarini avtomatik sanash uchun keyinchalik ma'lumotlar bazasi (Supabase yoki Firebase) ulash kerak. Hozircha bu yerda qo'lda kiritilgan ro'yxat va yuborilgan reklamalar statistikasi ko'rinadi.
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <p class="kpi-label">Ro'yxatdagi foydalanuvchilar</p>
+            <p id="kpi-users" class="kpi-value">0</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Faol (reklama uchun)</p>
+            <p id="kpi-active" class="kpi-value">0</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Yuborilgan reklamalar</p>
+            <p id="kpi-ads" class="kpi-value">0</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Oxirgi yuborilgan reklamalar</h2>
+          <ul id="history-list" class="history-list"></ul>
+        </div>
+      </section>
+
+      <!-- 2. FOYDALANUVCHILAR -->
+      <section id="tab-users" class="panel hidden">
+        <div class="card">
+          <h2>Foydalanuvchi qo'shish</h2>
+          <p class="muted small">Telegram ID raqami orqali ro'yxatga qo'shing (reklama shu ID larga boradi).</p>
+          <div class="form-grid">
+            <input id="u-name" class="input" type="text" placeholder="Ism (masalan: Ali)" maxlength="60">
+            <input id="u-id" class="input" type="text" inputmode="numeric" placeholder="Telegram ID (masalan: 123456789)" maxlength="20">
+            <button id="btn-add-user" class="btn btn-primary" type="button">Qo'shish</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row-between">
+            <h2>Foydalanuvchilar ro'yxati</h2>
+            <input id="u-search" class="input search-input" type="search" placeholder="Qidirish...">
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Ism</th>
+                  <th>Telegram ID</th>
+                  <th>Amal</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody"></tbody>
+            </table>
+          </div>
+          <p id="users-empty" class="empty hidden">Hozircha foydalanuvchi qo'shilmagan.</p>
+        </div>
+      </section>
+
+      <!-- 3. REKLAMA / XABAR YUBORISH -->
+      <section id="tab-ads" class="panel hidden">
+        <div class="card">
+          <h2>Botga reklama / e'lon yuborish</h2>
+          <p class="muted small">Xabar yuborish uchun Vercel'da <code>BOT_TOKEN</code> va <code>ADMIN_KEY</code> sozlangan bo'lishi kerak.</p>
+
+          <label class="label" for="ad-key">Admin kalit (ADMIN_KEY)</label>
+          <input id="ad-key" class="input" type="password" placeholder="Vercel'dagi ADMIN_KEY">
+
+          <label class="label" for="ad-text">Reklama matni</label>
+          <textarea id="ad-text" class="textarea" maxlength="2000" placeholder="Yangi yangilik! Hissoblovchi Bot v1.2 ishga tushdi..."></textarea>
+
+          <label class="label" for="ad-btn-text">Tugma nomi (ixtiyoriy)</label>
+          <input id="ad-btn-text" class="input" type="text" maxlength="40" placeholder="Masalan: Ilovani ochish">
+
+          <label class="label" for="ad-btn-url">Tugma havolasi (ixtiyoriy)</label>
+          <input id="ad-btn-url" class="input" type="url" placeholder="https://...">
+
+          <button id="btn-send-ad" class="btn btn-primary" type="button">Barcha ro'yxatdagilarga yuborish</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
